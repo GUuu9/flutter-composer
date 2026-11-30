@@ -3,6 +3,12 @@
 
 현재 파일 구성을 v0.0.0의 새 Git 기준으로 시작합니다. 이후 변경은 최신순·커밋당 한 항목으로 기록합니다.
 
+## 2026-11-30 — feat(base): 공통 앱과 빈 시작 화면 분리
+
+- 기존 MobileApp·메인 DI·공식 Android/iOS 생성 구조를 유지하고 HomeScene에 빈 Scaffold·SafeArea 본문을 분리했습니다. 제품 권한·채널·업무 화면은 포함하지 않습니다.
+- 생성 앱 안내와 세 OS 구성의 화면 연결 검사·위젯 검사 소스를 맞추고 StatelessWidget·StatefulWidget 화면 교체 예시를 문서에 추가했습니다. 기존 project 앱은 읽기 비교만 수행했습니다.
+- 검증: compose_check의 세 OS 구성·문서·기능 미포함 검사 및 Dart 구문/포맷·diff 확인 통과. flutter_lints 해석 경고는 의존성 설치 없이 유지. 신규 앱 생성·Flutter 테스트·네이티브 빌드·실기기는 미수행입니다.
+
 ## 2026-11-24 — docs(android): JDK 설치·프로젝트 선택 절차 갱신
 
 - Android Studio의 JDK 17 재사용 여부를 먼저 확인하고 macOS Homebrew, Windows Microsoft OpenJDK, Linux Temurin 설치·선택 안내를 맞춥니다.

@@ -40,7 +40,7 @@ fvm flutter devices
 fvm flutter run -d 기기ID
 ```
 
-Ctrl+C로 종료합니다. 빈 화면이 정상입니다. 앱 Git은 앱 폴더에서 별도로 초기화하고 실제 생성한 pubspec.lock·.fvmrc·versions.json·소스/설정·상태를 보관합니다. Composer의 Git에는 project 앱을 추가하지 않습니다.
+Ctrl+C로 종료합니다. 빈 화면이 정상입니다. 기본 진입은 main.dart → core/app.dart의 MobileApp → scenes/home/home_scene.dart이며 시작 화면의 Scaffold·SafeArea 본문부터 작성합니다. 생성 앱의 docs/05-structure.md에 StatelessWidget·StatefulWidget 두 시작 예시가 있습니다. Android의 MainActivity·Manifest·리소스 등은 공식 Flutter 생성 결과를 유지하고 선언된 빌드 설정만 적용합니다. 앱 Git은 앱 폴더에서 별도로 초기화하고 실제 생성한 pubspec.lock·.fvmrc·versions.json·소스/설정·상태를 보관합니다. Composer의 Git에는 project 앱을 추가하지 않습니다.
 
 ## VS Code workspace
 

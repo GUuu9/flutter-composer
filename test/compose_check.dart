@@ -146,6 +146,13 @@ void main() {
     check(plan['pubspec.yaml']!.contains('name: my_app'), '이름 반영');
     check(plan.containsKey('lib/core/di.dart'), '메인 DI');
     check(
+      plan['lib/core/app.dart']!.contains('home: HomeScene()') &&
+          plan['lib/scenes/home/home_scene.dart']!.contains(
+            'SafeArea(child: SizedBox.expand())',
+          ),
+      '공통 앱과 빈 시작 화면 분리',
+    );
+    check(
       plan['lib/main.dart']!.contains(
         'MobileApp(dependencies: createAppDependencies())',
       ),

@@ -42,3 +42,5 @@ docs/diagrams/
 - `README.md`에는 열람·재생성 방법을, `index.html`에는 전체 구조와 기능별 그림의 링크를 둡니다. `manifest.json`에는 각 그림의 `slug`, `title`, `summary`, `type`을 기록합니다. `verification.json`에는 그림별 소스 리비전·검사 결과를 기록하고, 생성된 검증 기록은 해당 그림 폴더에 둡니다.
 - 현재 구현을 근거로 작성하고 소스 기준 리비전과 실제 검사 결과를 기록합니다. 다이어그램 생성·검사는 Archify 스킬을 따르며, 실행하지 못한 검사는 미검증으로 남깁니다.
 - 문서 변경과 함께 커밋이나 이전 커밋에 병합하는 작업은 요청에 포함된 경우에 수행합니다.
+
+기본 빈 시작 화면은 lib/scenes/home/home_scene.dart의 HomeScene입니다. core/app.dart의 MobileApp은 MaterialApp과 화면 연결을 담당하고 HomeScene은 Scaffold·SafeArea 본문을 소유합니다. 업무 화면·빈 ViewModel/Service·앱 전용 권한/채널은 기본 뼈대에 넣지 않습니다.

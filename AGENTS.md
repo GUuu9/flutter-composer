@@ -82,3 +82,5 @@ docs/diagrams/
 ## Workspace 관리
 
 `scripts/workspace.dart`는 Composer와 선택한 project 하위 폴더를 로컬 VS Code workspace로 묶습니다. 번호 선택·취소·기존 파일 교체 확인을 유지하고 실제 디렉터리만 허용합니다. 앱 내부를 읽거나 수정하지 않으며 SDK·Git 초기화·외부 패키지를 요구하지 않습니다. README·구조 문서·test/workspace_check.dart·이력을 함께 관리합니다.
+
+기본 빈 시작 화면은 lib/scenes/home/home_scene.dart의 HomeScene입니다. core/app.dart의 MobileApp은 MaterialApp과 화면 연결을 담당하고 HomeScene은 Scaffold·SafeArea 본문을 소유합니다. 업무 화면·빈 ViewModel/Service·앱 전용 권한/채널은 기본 뼈대에 넣지 않습니다.

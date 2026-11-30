@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../scenes/home/home_scene.dart';
 import 'di.dart';
 
 class MobileApp extends StatelessWidget {
@@ -7,8 +8,6 @@ class MobileApp extends StatelessWidget {
   final AppDependencies dependencies;
 
   @override
-  Widget build(BuildContext context) => const MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: Scaffold(body: SizedBox.shrink()),
-  );
+  Widget build(BuildContext context) =>
+      const MaterialApp(debugShowCheckedModeBanner: false, home: HomeScene());
 }
