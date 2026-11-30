@@ -1,0 +1,12 @@
+{
+  "id": "crc16",
+  "version": "0.1.0",
+  "dependencies": {},
+  "androidPermissions": [],
+  "iosDescriptions": {},
+  "integration": {
+    "function": "crc16Xmodem",
+    "import": "utils/crc16.dart",
+    "dispose": false
+  }
+}

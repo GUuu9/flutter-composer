@@ -9,6 +9,7 @@
 | :--- | :--- |
 | api | [설치·DI·사용·버전 안내](../components/03-features/api/files/docs/features/01-api.md) |
 | ble | [설치·DI·사용·버전 안내](../components/03-features/ble/files/docs/features/02-ble.md) |
+| crc16 | [복사·순수 함수 호출·버전 안내](../components/03-features/crc16/files/docs/features/07-crc16.md) |
 | log | [설치·DI·사용·버전 안내](../components/03-features/log/files/docs/features/06-log.md) |
 | mqtt | [설치·DI·사용·버전 안내](../components/03-features/mqtt/files/docs/features/05-mqtt.md) |
 | tcp | [설치·DI·사용·버전 안내](../components/03-features/tcp/files/docs/features/03-tcp.md) |
@@ -60,7 +61,9 @@ iOS는 앱의 docs/03-ios.md 절차로 Ruby·Bundler·CocoaPods·Xcode를 준비
 
 ## 4. DI·초기화·호출 연결
 
-기능별 문서의 DI 예제를 기존 lib/core/di.dart에 합칩니다. AppDependencies는 의존성을 생성자로 받고 createAppDependencies는 실제 객체를 생성·주입합니다. 같은 기능을 여러 소비자에 전달할 때 인스턴스를 한 번 확보해 공유합니다. 실제 ViewModel/Service에는 필요한 객체만 주입하고 DI 전체를 넘기지 않습니다.
+crc16처럼 자원 없는 순수 함수는 호출부에서 import하며 DI·초기화·해제를 추가하지 않습니다. 해당 구성품의 문서에 명시된 예외를 따릅니다.
+
+객체가 필요한 기능은 기능별 문서의 DI 예제를 기존 lib/core/di.dart에 합칩니다. AppDependencies는 의존성을 생성자로 받고 createAppDependencies는 실제 객체를 생성·주입합니다. 같은 기능을 여러 소비자에 전달할 때 인스턴스를 한 번 확보해 공유합니다. 실제 ViewModel/Service에는 필요한 객체만 주입하고 DI 전체를 넘기지 않습니다.
 
 ```dart
 // 파일: lib/main.dart

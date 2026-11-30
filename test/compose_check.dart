@@ -173,7 +173,8 @@ void main() {
       !plan.keys.any(
         (path) =>
             (path.startsWith('lib/services/') ||
-                path.startsWith('lib/apis/')) &&
+                path.startsWith('lib/apis/') ||
+                path.startsWith('lib/utils/')) &&
             path.endsWith('.dart'),
       ),
       '기능 소스 미포함',
@@ -194,7 +195,7 @@ void main() {
       '기능 패키지 미포함',
     );
     check(plan['docs/04-features.md']!.contains('구성품을 직접 복사'), '수동 복사 안내');
-    for (final id in ['api', 'ble', 'tcp', 'udp', 'mqtt', 'log']) {
+    for (final id in ['api', 'ble', 'tcp', 'udp', 'mqtt', 'log', 'crc16']) {
       final doc = plan.entries
           .singleWhere(
             (entry) =>

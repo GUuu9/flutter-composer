@@ -65,6 +65,7 @@ fvm dart run scripts/workspace.dart
 | udp | UDP unicast 송수신 | Dart 기본 기능 |
 | mqtt | MQTT 3.1.1 발행·구독 | mqtt_client 10.11.11 |
 | log | 민감 payload 없는 개발 이벤트 | Dart 기본 기능 |
+| crc16 | 재사용 CRC16-XMODEM 순수 계산 | Dart 기본 기능 |
 
 기능별 설명서는 새 앱의 docs/features/에도 포함됩니다. 설명서만 제공되며 기능 코드·패키지·권한·DI는 추가하지 않습니다. 실제 연결한 기능만 versions.json에 기록하고 검증합니다. BLE는 Classic/SPP를 포함하지 않습니다. 기존 Android/iOS 실행 확인은 빈 앱에 대한 사용자 보고이며 통신 기능의 성공을 뜻하지 않습니다.
 

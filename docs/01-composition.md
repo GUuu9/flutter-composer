@@ -40,6 +40,7 @@
 
 - dependencies: 정확한 패키지 버전. SDK 기본 기능이면 빈 객체이며 pubspec/lock 변경 근거를 확인합니다.
 - integration: class·field·import(lib 아래 상대 경로)·dispose(bool). 수동 DI 연결 참고 정보이며 생성기가 해석하는 코드 등록 선언이 아닙니다. 앱에서 인자 없는 실제 객체를 생성하고 필요한 endpoint/인증값은 사용 시 전달합니다. dispose는 실제 자원이 있는 객체에만 선언합니다. DI 전체를 서비스에 전달하지 않습니다.
+- 순수 함수 구성품은 integration에 function·import·dispose:false만 기록하고 class·field·DI를 만들지 않습니다. crc16이 이 형식이며 생성기는 해당 메타데이터로 코드를 연결하지 않습니다.
 - androidPermissions: name·선택 maxSdkVersion/usesPermissionFlags. iosDescriptions: 허용된 Info.plist 용도 키와 실제 설명. 선택 권한을 안내 문서의 코드 블록으로 제공하며 main Manifest/plist는 앱 개발자가 검토 후 합칩니다. 사용하지 않는 권한/백그라운드 모드를 미리 넣지 않습니다.
 - files/docs/features/NN-id.md: 패키지 버전·선행 설치/확인·OS/API별 선언/런타임 동의/거부/철회·호출/정리·제한·실기기 검사·공식 근거를 기록합니다. generated 앱 밖의 문서에 의존하지 않습니다.
 - files/test: 잘못된 입력·해제·실패 경로의 독립 검사. 하드웨어/브로커 검사는 수동 확인 항목과 구분합니다.
