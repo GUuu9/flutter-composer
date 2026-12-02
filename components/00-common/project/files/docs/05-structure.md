@@ -23,6 +23,28 @@ main.dart → core/app.dart의 MobileApp → HomeScene의 빈 화면 순서입�
 
 새 권한/플러그인은 플랫폼 지원·의존성·네이티브 설정·런타임 요청·거부 동작을 함께 문서화합니다. 앱에 포함되는 환경 파일/asset/빌드 값은 공개 정보입니다. 서버 비밀이나 서명 자료를 넣지 않습니다.
 
+## 프런트엔드 파일과 State
+
+Dart 파일·기능 폴더는 snake_case, 타입은 PascalCase, 함수·변수는 lowerCamelCase입니다. 기능이 생기면 아래 위치에서 실제 파일 경로·식별자·호출자를 기록합니다.
+
+| 요소 | 위치와 역할 |
+| :--- | :--- |
+| Widget·Scene | `lib/scenes/<feature>/`의 화면 파일. 렌더링·입력·UI 수명 |
+| Component | `lib/components/`의 재사용 Widget |
+| ViewModel | 화면 기능 폴더. 화면 동작 조정·상태 갱신·비동기 결과 관리 |
+| State | 별도 파일은 화면 폴더의 `<feature>_state.dart`. Widget·ViewModel 내부 상태는 실제 선언 위치. 선택 탭·로딩·오류·수신값 등 현재 화면 상태 |
+| Model | 화면 또는 서비스 기능 폴더. 소유 기능의 데이터 구조 |
+| Service | `lib/services/<feature>/`. 기능 처리·payload 검증 |
+| Api | `lib/apis/`. 외부 전송과 응답 전달 |
+
+별도 파일의 예시는 `lib/scenes/device_status/device_status_state.dart`에 둔 `DeviceStatusState`입니다. `StatefulWidget`의 비공개 `State<T>` 구현을 위젯과 같은 파일에 두는 경우도 실제 식별자를 기록합니다. 기본 예시의 선언 위치는 `home_scene.dart`이며 식별자는 `_HomeSceneState`입니다.
+
+State의 초기값, 갱신 주체와 계기, 화면에 표시하는 위치, 구독 취소와 화면 이탈 후 결과 반영 여부를 적습니다. Widget의 로컬 상태와 ViewModel에 둔 상태는 각 선언의 파일·식별자를 적습니다. 적용하지 않는 요소는 이유를 적습니다.
+
+## 외부 백엔드 연결
+
+기본 구성의 실행 영역은 Flutter 앱과 선택한 Android/iOS 호스트입니다. 백엔드는 별도 서비스가 필요할 때 연결합니다. HTTP 기능을 연결하면 앱의 Api·Service 파일, 서버의 실제 HTTP 메서드·경로, 요청·응답 계약, 서버와 앱의 검증 위치를 대응시킵니다. 대표 정상·오류 응답이 화면 State에 반영되는 경로를 적습니다. BLE·TCP·UDP·MQTT는 선택 기능 문서에서 해당 전송과 상태·구독 수명을 확인합니다.
+
 ## StatelessWidget·StatefulWidget 시작 예시
 
 생성 기본값은 StatelessWidget입니다. 아래 두 예시는 같은 파일의 대안이므로 하나만 사용합니다. 어느 쪽도 core/app.dart의 HomeScene 연결은 바꾸지 않습니다. MobileApp도 기본은 StatelessWidget이며 앱에서 실제 수명 처리가 필요해질 때 StatefulWidget으로 전환합니다.

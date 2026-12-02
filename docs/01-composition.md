@@ -1,4 +1,4 @@
-<!-- version: v2.1.0 -->
+<!-- version: v2.2.0 -->
 # 조립 구조·검사·버전 관리
 
 입력/검증/계획/공식 생성/overlay/플랫폼 설정/상태 기록은 scripts/compose.dart가 담당합니다. 구성품은 compose.json·files/이며 공식 SDK의 전체 플랫폼 파일을 Composer에서 재구현하지 않습니다. 단독 플랫폼의 사용자 문서는 해당 target에만 둡니다.
@@ -10,6 +10,8 @@
 생성 앱은 main.dart → core/app.dart의 MobileApp → HomeScene의 빈 화면으로 시작합니다. main.dart는 core/di.dart의 createAppDependencies() 결과를 MobileApp에 전달합니다. app.dart는 화면/앱 수명, di.dart는 생성자로 받은 객체의 보관·생성/주입·정리를 담당합니다. DI는 Widget을 생성하지 않습니다. MaterialApp은 core/app.dart에, 빈 Scaffold·SafeArea 본문은 scenes/home/home_scene.dart에 둡니다. 기본 DI에는 기능이 없습니다. 앱 개발자가 선택 기능 문서의 AppDependencies 예제를 검토해 실제 객체 생성·주입·해제를 직접 연결합니다. 연결/권한 요청은 사용자 동작 때 호출하며 화면에 필요한 객체만 생성자로 주입합니다. 메인 DI가 필요한 객체를 직접 생성·주입하며, 기능 없는 초기 앱에는 더미 Service·ViewModel·빈 수명 메서드를 넣지 않습니다. Model은 소유 기능 옆에 두고 core/composition·최상위 models는 만들지 않습니다.
 
 프로젝트 이름과 Dart package 이름은 같습니다. Android/iOS 식별자는 조직과 이름에서 고정 SDK의 규칙으로 계산해 각각 검증하며 최종 확인을 받습니다. 생성기는 설치·분석·테스트·빌드·Git 초기화를 수행하지 않고 generated-unverified/active:false로 기록합니다. 내부 SDK 생성 파일의 예상 패턴이 바뀌면 중단합니다.
+
+공통 구성품의 [구조·개발 안내](../components/00-common/project/files/docs/05-structure.md)와 [앱 작업 지침](../components/00-common/project/files/AGENTS.md)은 선택한 플랫폼의 새 앱에 포함됩니다. 별도 화면 State 파일은 화면 기능 폴더의 `<feature>_state.dart`를 사용합니다. 화면 State·UI 수명·외부 API 호출은 Flutter 앱 기준으로 기록하고 별도로 운영하는 서버가 있으면 요청·응답 경계를 기록합니다.
 
 ## 소유와 실패
 
