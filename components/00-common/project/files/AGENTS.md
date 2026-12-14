@@ -48,3 +48,5 @@ docs/diagrams/
 기본 빈 시작 화면은 lib/scenes/home/home_scene.dart의 HomeScene입니다. core/app.dart의 MobileApp은 MaterialApp과 화면 연결을 담당하고 HomeScene은 Scaffold·SafeArea 본문을 소유합니다. 업무 화면·빈 ViewModel/Service·앱 전용 권한/채널은 기본 뼈대에 넣지 않습니다.
 
 앱 아이콘·홈 화면 표시 이름은 docs/07-app-icons-and-name.md에 따라 수동 변경합니다. Android label·iOS CFBundleDisplayName을 applicationId·Bundle Identifier·서명과 구분하고 변경 후 재빌드·설치로 확인합니다.
+
+릴리스는 docs/06-build-and-release.md의 Dart 난독화 옵션·빌드별 심볼 보관 절차를 따릅니다. Dart 난독화와 Android R8/keep 규칙을 구분하고 생성기가 빌드·R8·서명 설정을 자동 변경하지 않습니다.

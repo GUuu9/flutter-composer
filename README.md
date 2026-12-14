@@ -93,3 +93,5 @@ components/00-common → 01-base → 02-targets로 빈 앱을 조립합니다. 0
 기존 project/ 앱은 새 생성기의 검사·자동 이행 대상으로 사용하지 않습니다.
 
 공식 근거: [Flutter CLI](https://docs.flutter.dev/reference/flutter-cli), [FVM](https://fvm.app/documentation/getting-started/installation), [Dart 명명](https://dart.dev/effective-dart/style).
+
+생성 앱의 [릴리스 안내](components/00-common/project/files/docs/06-build-and-release.md#릴리스-dart-난독화)는 Android/iOS 배포 명령에 Dart 난독화 옵션과 빌드별 심볼 보관을 포함합니다. 생성 단계에서 빌드를 실행하거나 기존 앱의 R8/keep 규칙을 변경하지 않습니다.

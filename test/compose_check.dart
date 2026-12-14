@@ -163,6 +163,18 @@ void main() {
       'DI의 Widget 분리',
     );
     check(plan.containsKey('Gemfile') == (target != 'android'), '선택 OS 도구');
+    final releaseGuide = plan['docs/06-build-and-release.md']!;
+    check(
+      releaseGuide.contains(
+            'build appbundle --release --obfuscate --split-debug-info=',
+          ) &&
+          releaseGuide.contains(
+            'build ipa --release --obfuscate --split-debug-info=',
+          ) &&
+          releaseGuide.contains('flutter symbolize') &&
+          releaseGuide.contains('R8'),
+      '릴리스 난독화·심볼 보관·R8 구분 안내',
+    );
     check(
       plan.containsKey('docs/04-features.md') &&
           plan.containsKey('docs/05-structure.md') &&

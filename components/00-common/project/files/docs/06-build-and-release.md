@@ -19,11 +19,59 @@ fvm flutter build ios --no-codesign
 
 ## 배포 준비
 
-Android는 applicationId·pubspec version/build 번호·권한·서명·보안 설정을 확정하고 `fvm flutter build appbundle --release`로 .aab를 만듭니다. 공식 생성기의 debug 서명 설정을 스토어용 서명으로 사용하지 않습니다. 키·비밀번호는 앱 밖의 안전한 저장소와 로컬 제외 파일로 관리합니다. Play Console 테스트 트랙·target API 정책·실제 설치/업데이트를 확인한 뒤 배포합니다.
+Android는 applicationId·pubspec version/build 번호·권한·서명·보안 설정을 확정하고 아래 난독화 릴리스 명령으로 .aab를 만듭니다. 공식 생성기의 debug 서명 설정을 스토어용 서명으로 사용하지 않습니다. 키·비밀번호는 앱 밖의 안전한 저장소와 로컬 제외 파일로 관리합니다. Play Console 테스트 트랙·target API 정책·실제 설치/업데이트를 확인한 뒤 배포합니다.
 
-iOS는 bundle identifier·버전/build 번호·Signing Team·entitlement·권한 설명을 확정하고 Xcode Archive 또는 `fvm flutter build ipa --release`로 서명된 archive/IPA를 준비합니다. App Store Connect의 검증·TestFlight·실기기 확인을 거칩니다. no-codesign 빌드는 배포 성공이 아닙니다.
+iOS는 bundle identifier·버전/build 번호·Signing Team·entitlement·권한 설명을 확정하고 아래 Flutter 난독화 릴리스 명령으로 서명된 archive/IPA를 준비합니다. Xcode Archive만 실행해서 아래 옵션이 자동 적용되는 것은 아닙니다. App Store Connect의 검증·TestFlight·실기기 확인을 거칩니다. no-codesign 빌드는 배포 성공이 아닙니다.
 
 산출물 경로·소스 커밋·pubspec.lock·버전/SDK·서명 식별자·배포 설정을 보관합니다. 앱/데이터 스키마 변경은 별도 이행·백업을 준비합니다. 정상 커밋/lock/SDK로 복귀한 뒤 다시 빌드·검사하며 사용자 데이터와 서명키를 삭제하지 않습니다. 재설치가 데이터 복구를 보장하지는 않습니다.
+
+## 릴리스 Dart 난독화
+
+이 문서의 배포 명령은 release에 `--obfuscate`·`--split-debug-info`를 함께 전달합니다. 추가 패키지·권한은 필요 없습니다. Flutter의 기본값 자체를 바꾸지는 않으므로 옵션 없는 `flutter build ... --release`나 IDE 직접 빌드에는 난독화가 보장되지 않습니다. CI도 같은 옵션과 심볼 보관 절차를 사용합니다. [Flutter 공식 난독화 안내](https://docs.flutter.dev/deployment/obfuscate)
+
+다음 예시의 `1.0.0+1-build01`은 자리표시자입니다. 실제 버전·빌드 번호와 재빌드별 고유 식별자로 바꿉니다. 같은 버전을 다시 빌드해도 기존 심볼 경로를 재사용하지 않습니다. 출력은 일시적인 build/ 밖의 로컬 디렉터리에 두고 별도로 백업합니다.
+
+```bash
+# 실행 위치: 생성 앱 루트. Android 서명 준비 후 실제 배포 ID로 경로를 교체합니다.
+fvm flutter build appbundle --release --obfuscate --split-debug-info=release-symbols/1.0.0+1-build01/android
+# APK가 필요한 경우의 별도 빌드 예시입니다. appbundle 심볼을 덮어쓰지 않습니다.
+fvm flutter build apk --release --obfuscate --split-debug-info=release-symbols/1.0.0+1-build01/android-apk
+```
+
+```bash
+# 실행 위치: 생성 앱 루트(macOS). iOS 준비 문서의 Bundler/서명 환경에서 실행합니다.
+# 실제 선택한 Bundler가 다르면 버전 인자도 해당 환경에 맞춥니다.
+bundle _2.5.23_ exec fvm flutter build ipa --release --obfuscate --split-debug-info=release-symbols/1.0.0+1-build01/ios
+```
+
+심볼은 오류 복원을 위한 배포 자산입니다. Git 제외가 백업을 뜻하지 않습니다. 앱의 기존 .gitignore에 다음 패턴을 병합하고, 산출물·심볼·소스 커밋·pubspec/lock·SDK·실제 빌드 명령을 배포 ID별로 접근 제한된 저장소에 함께 보관합니다. Composer가 이 제외 패턴이나 보관소를 자동 설정하지는 않습니다.
+
+```gitignore
+# 파일: 생성 앱 루트의 .gitignore. 기존 항목은 유지하고 아래 디렉터리 제외를 추가합니다.
+/release-symbols/
+```
+
+Dart 오류 복원 시 충돌한 빌드·플랫폼·CPU와 정확히 일치하는 SYMBOLS 파일을 사용합니다. 다른 빌드를 다시 만들어 기존 심볼을 대신할 수 없습니다.
+
+```bash
+# 실행 위치: 생성 앱 루트. 경로는 실제 충돌 빌드·CPU·스택 파일로 교체합니다.
+fvm flutter symbolize -i crash-stack.txt -d release-symbols/1.0.0+1-build01/android/app.android-arm64.symbols
+```
+
+난독화 후에도 주요 기능·플러그인 연결을 release에서 확인합니다. 클래스/함수 이름이나 `runtimeType.toString()`의 고정 문자열에 의존한 로직은 깨질 수 있습니다. 난독화는 문자열·asset·프로토콜·비밀값을 암호화하지 않습니다. debug/profile에서의 동작 확인만으로 release 정상 동작을 보장하지 않습니다.
+
+### R8·ProGuard 규칙과의 차이
+
+| 구분 | 대상 | 역할/보관 파일 |
+| :--- | :--- | :--- |
+| Flutter `--obfuscate` | 컴파일된 Dart 코드 | 이름 난독화, Dart 오류 복원용 SYMBOLS |
+| Android R8 | Java/Kotlin 및 Android 라이브러리 | 축소·최적화·이름 변경, 활성화한 빌드의 mapping.txt |
+| ProGuard 형식의 keep 규칙 | R8이 보존해야 할 Android 코드 | Reflection·JNI 등 정적 분석으로 찾기 어려운 호출 보존 |
+| iOS dSYM | iOS 네이티브 코드 | 네이티브 충돌 분석, Dart SYMBOLS와 별도 보관 |
+
+따라서 Dart 난독화를 사용해도 필요한 Android keep 규칙을 삭제하면 안 됩니다. 반대로 Dart 난독화 때문에 일괄 keep 파일을 새로 만들 필요도 없습니다. 플러그인/라이브러리의 consumer rules와 공식 요구를 먼저 확인하고, 실제로 필요한 항목만 추가합니다. `-keep class ** { *; }` 같은 전체 보존 규칙이나 경고 일괄 무시는 기본 해결책으로 쓰지 않습니다. [Android R8 keep 규칙](https://developer.android.com/topic/performance/app-optimization/keep-rules-overview)
+
+R8의 실제 활성화·규칙 연결은 사용 중인 Flutter/AGP와 앱 Gradle의 release 설정을 확인합니다. 이 문서 추가로 R8·서명·ProGuard 파일을 자동 변경하지 않습니다. R8을 사용한 경우 해당 배포의 mapping.txt를, iOS는 해당 Archive의 dSYM을 Dart 심볼과 구분해 보관합니다. [Flutter Android 릴리스 안내](https://docs.flutter.dev/deployment/android)
 
 ## 실행 실패 시 버전 변경
 

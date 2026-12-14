@@ -90,3 +90,5 @@ docs/diagrams/
 crc16 같은 순수 계산 구성품은 integration의 function/import/dispose:false로 직접 호출을 안내하고 class·field·AppDependencies 등록·빈 수명 메서드를 만들지 않습니다. 해당 기능 문서에 DI·초기화·세션 중단·해제가 불필요함을 명시하며 소스/검사는 수동 복사합니다.
 
 앱 아이콘·표시 이름은 공통 docs/07-app-icons-and-name.md에 수동 변경을 안내합니다. Android label·iOS CFBundleDisplayName을 식별자/서명과 구분하며 생성기가 아이콘·라벨을 자동 패치하지 않습니다.
+
+릴리스는 docs/06-build-and-release.md의 Dart 난독화 옵션·빌드별 심볼 보관 절차를 따릅니다. Dart 난독화와 Android R8/keep 규칙을 구분하고 생성기가 빌드·R8·서명 설정을 자동 변경하지 않습니다.

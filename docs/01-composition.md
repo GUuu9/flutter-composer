@@ -79,3 +79,5 @@ versions.json의 초기 값은 사용자 동작 확인 조합입니다. 앱 READ
 # Composer 루트: 임시 폴더에서 선택·취소·교체·잘못된 입력·앱 파일 보존 검사
 fvm dart run test/workspace_check.dart
 ```
+
+생성 앱의 릴리스 문서는 Android appbundle/APK·iOS IPA 명령에 --obfuscate와 --split-debug-info를 안내합니다. 심볼 보관·복원과 R8/keep 규칙의 역할을 구분하며 생성기는 빌드나 난독화 설정 자동 패치를 수행하지 않습니다.
