@@ -27,6 +27,7 @@ FVM은 SDK 선택 도구이고 Dart는 Flutter에 포함됩니다. RubyGems(gem)
 4. [기능 수동 추가](docs/04-features.md) — 기능이 필요할 때 진행
 5. [구조·개발](docs/05-structure.md)
 6. [빌드·배포·버전 관리](docs/06-build-and-release.md)
+7. [앱 아이콘·표시 이름](docs/07-app-icons-and-name.md)
 
 플랫폼 설정 뒤 앱 루트에서 실행합니다. iOS는 03-ios.md의 Xcode·Ruby/CocoaPods·Simulator 또는 실기기 준비를 먼저 완료하고, 해당 문서의 bundle exec 실행 명령을 따릅니다.
 

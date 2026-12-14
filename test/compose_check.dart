@@ -166,7 +166,8 @@ void main() {
     check(
       plan.containsKey('docs/04-features.md') &&
           plan.containsKey('docs/05-structure.md') &&
-          plan.containsKey('docs/06-build-and-release.md'),
+          plan.containsKey('docs/06-build-and-release.md') &&
+          plan.containsKey('docs/07-app-icons-and-name.md'),
       '일관된 읽기 순서',
     );
     check(

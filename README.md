@@ -29,7 +29,7 @@ fvm dart run scripts/compose.dart
 
 ## 생성 앱에서 시작
 
-앱 내부 README → SDK/FVM → 선택 플랫폼 → 기능 수동 추가(필요할 때) → 구조 → 빌드/배포 문서를 순서대로 읽습니다. 모든 명령은 사용자 준비 후 앱 루트에서 수행합니다.
+앱 내부 README → SDK/FVM → 선택 플랫폼 → 기능 수동 추가(필요할 때) → 구조 → 빌드/배포 문서를 순서대로 읽습니다. 생성 앱에는 [앱 아이콘·표시 이름 변경 안내](components/00-common/project/files/docs/07-app-icons-and-name.md)도 포함됩니다. 모든 명령은 사용자 준비 후 앱 루트에서 수행합니다.
 
 ```bash
 cd project/my_app
