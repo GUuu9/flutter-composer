@@ -92,3 +92,5 @@ crc16 같은 순수 계산 구성품은 integration의 function/import/dispose:f
 앱 아이콘·표시 이름은 공통 docs/07-app-icons-and-name.md에 수동 변경을 안내합니다. Android label·iOS CFBundleDisplayName을 식별자/서명과 구분하며 생성기가 아이콘·라벨을 자동 패치하지 않습니다.
 
 릴리스는 docs/06-build-and-release.md의 Dart 난독화 옵션·빌드별 심볼 보관 절차를 따릅니다. Dart 난독화와 Android R8/keep 규칙을 구분하고 생성기가 빌드·R8·서명 설정을 자동 변경하지 않습니다.
+
+추가 제품 앱의 Android 사용자 확인 조합은 공통 docs/08-android-version-records.md에 근거 리비전·선언값/실제 선택값·미검증 범위를 구분해 기록합니다. Composer 기본 생성 조합과 iOS 확인 결과로 자동 확대하지 않습니다.

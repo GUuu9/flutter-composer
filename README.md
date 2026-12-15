@@ -71,6 +71,9 @@ fvm dart run scripts/workspace.dart
 
 ## 버전 기준
 
+2026-12-15 사용자가 제품 앱의 Flutter 3.50.1·AGP 9.3.2·Gradle 9.5.0·Android API 37 조합에서 Android 정상 동작을 확인했습니다. [버전 조합·근거·확인 범위](components/00-common/project/files/docs/08-android-version-records.md)에 기록하며, 아래 Composer 기본 생성 기준과 구분합니다.
+
+
 | 영역 | 사용자 동작 확인 조합 |
 | :--- | :--- |
 | Flutter / Dart | 3.35.7 / 3.9.2 |

@@ -81,3 +81,5 @@ fvm dart run test/workspace_check.dart
 ```
 
 생성 앱의 릴리스 문서는 Android appbundle/APK·iOS IPA 명령에 --obfuscate와 --split-debug-info를 안내합니다. 심볼 보관·복원과 R8/keep 규칙의 역할을 구분하며 생성기는 빌드나 난독화 설정 자동 패치를 수행하지 않습니다.
+
+Flutter 3.50.1 제품 앱의 사용자 Android 확인 조합은 [추가 버전 기록](../components/00-common/project/files/docs/08-android-version-records.md)에 보관합니다. AGP 내장 Kotlin 전환과 공식 템플릿 검증 전에는 생성기 기본 versions.json/.fvmrc를 변경하지 않습니다.

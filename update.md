@@ -3,6 +3,12 @@
 
 현재 파일 구성을 v0.0.0의 새 Git 기준으로 시작합니다. 이후 변경은 최신순·커밋당 한 항목으로 기록합니다.
 
+## 2026-12-15 — docs(android): Flutter 3.50.1 사용자 동작 확인 조합 기록
+
+- 제품 앱 f26e743의 Flutter/Dart·AGP 내장 Kotlin·Gradle·Android API/Java 설정과 사용자 Android 정상 동작 보고를 공통 버전 기록에 보관합니다. NDK·Build-Tools·JDK 기록값과 실제 선택 미확인을 구분합니다.
+- README·조립 안내·지침과 문서 포함 검사를 맞추며 Composer 기본 SDK·생성기·iOS 기준은 유지합니다.
+- 검증: pull 소스 설정 대조·문서/diff 검사 수행. SDK 실행·생성·네이티브 빌드·기기 재검증은 미수행입니다.
+
 ## 2026-12-14 — docs(release): Dart 난독화와 심볼 보관 절차 반영
 
 - 생성 앱의 Android/iOS 릴리스 명령에 난독화·심볼 분리 옵션을 반영하고 빌드별 백업·오류 복원·R8/keep 규칙 차이를 안내합니다.

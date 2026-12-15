@@ -179,7 +179,8 @@ void main() {
       plan.containsKey('docs/04-features.md') &&
           plan.containsKey('docs/05-structure.md') &&
           plan.containsKey('docs/06-build-and-release.md') &&
-          plan.containsKey('docs/07-app-icons-and-name.md'),
+          plan.containsKey('docs/07-app-icons-and-name.md') &&
+          plan.containsKey('docs/08-android-version-records.md'),
       '일관된 읽기 순서',
     );
     check(
